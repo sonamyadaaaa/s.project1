@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>DocuTwin — Find duplicate documents</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="DocuTwin home">
+          <span class="brand-mark" aria-hidden="true">D</span>
+          <span>DocuTwin</span>
+        </a>
+        <span class="privacy-note"><span class="privacy-dot"></span> Files stay on your device</span>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">YOUR DOCUMENT LIBRARY, TIDIED UP</p>
+        <h1>Find the copies.<br><span>Keep what matters.</span></h1>
+        <p class="intro-copy">Compare documents by file content or extracted text—even when the formats don't match.</p>
+      </section>
+
+      <section class="workspace" aria-label="Document duplicate checker">
+        <div class="upload-card">
+          <div class="section-heading">
+            <div>
+              <h2>Add your documents</h2>
+              <p>Choose files or drop them here to check for duplicates.</p>
+            </div>
+            <span class="format-badge">PDF · DOCX · TXT · HTML</span>
+          </div>
+
+          <label class="drop-zone" id="drop-zone" for="file-input" tabindex="0">
+            <span class="upload-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v4A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="drop-title">Drop files to scan</span>
+            <span class="drop-subtitle">or <span class="browse-link">browse your device</span></span>
+            <span class="drop-hint">PDF, DOCX, TXT, MD, CSV, HTML · any file for exact matching</span>
+          </label>
+          <input id="file-input" type="file" multiple hidden>
+
+          <div class="privacy-detail">
+            <span aria-hidden="true">↗</span>
+            <span>Private by design. Your files are processed locally and never uploaded.</span>
+          </div>
+        </div>
+
+        <section class="results-card" aria-live="polite">
+          <div class="results-heading">
+            <div>
+              <h2>Scan results</h2>
+              <p id="results-summary">Add files above to get started.</p>
+            </div>
+            <button class="text-button" id="clear-button" type="button" disabled>Clear all</button>
+          </div>
+
+          <div id="empty-state" class="empty-state">
+            <span class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="M14 8.5h13l8 8V37a2.5 2.5 0 0 1-2.5 2.5h-18A2.5 2.5 0 0 1 12 37V11a2.5 2.5 0 0 1 2-2.5Z" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M27 9v8h8M18 25h12m-12 5h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="34.5" cy="33.5" r="6.5" fill="#fff" stroke="currentColor" stroke-width="1.6"/>
+                <path d="m39 38 3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <strong>No documents scanned yet</strong>
+            <span>Your scan results will show up here.</span>
+          </div>
+
+          <div id="results-list" class="results-list"></div>
+        </section>
+      </section>
+
+      <footer class="footer">A simple, private way to keep your files in order.</footer>
+    </main>
+  </body>
+</html>
